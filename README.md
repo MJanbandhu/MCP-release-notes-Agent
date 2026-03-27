@@ -53,11 +53,39 @@ Deployment
 MCP Toolbox
 
 Deployed on Google Cloud Run
-URL: https://mcp-toolbox-1046431422586.asia-south1.run.app
+```
 
-Agent
+## Deployment
 
-Deployed on Google Cloud Run
-URL: https://agent-app-1046431422586.asia-south1.run.app
+MCP Toolbox (Cloud Run):
+https://mcp-toolbox-1046431422586.asia-south1.run.app
 
-How It Works
+AI Agent (Cloud Run):
+https://agent-app-1046431422586.asia-south1.run.app
+
+## API Usage
+
+POST Request Example:
+curl -X POST https://agent-app-1046431422586.asia-south1.run.app \
+-H "Content-Type: application/json" \
+-d '{"query": "Give updates from last 7 days"}'
+
+## Local Setup
+
+Build:
+docker build -t agent-app .
+
+Run:
+docker run -p 8080:8080 agent-app
+
+Test:
+curl -X POST http://localhost:8080 \
+-H "Content-Type: application/json" \
+-d '{"query": "Give updates from last 7 days"}'
+
+## Environment Variable
+TOOLBOX_URL=https://mcp-toolbox-1046431422586.asia-south1.run.app
+
+## Author
+Mohit Janbandhu
+https://github.com/MJanbandhu
