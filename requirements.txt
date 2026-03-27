@@ -1,0 +1,6 @@
+google-adk
+fastapi
+uvicorn
+google-cloud-aiplatform
+toolbox-core
+python-dotenv
